@@ -1,0 +1,26 @@
+<h1>New user</h1>
+
+<% if notice %>
+  <p id="notice"><%= notice %></p>
+<% end %>
+
+<p>
+  Form version:
+  <%= link_to "form_with helper", new_user_path %> |
+  <%= link_to "plain HTML", new_user_path(version: "html") %>
+</p>
+
+<% if @html_form %>
+  <%= render "html_form", user: @user %>
+<% else %>
+  <%= render "form", user: @user %>
+<% end %>
+
+<% if @recent_users.any? %>
+  <h2>Recent users</h2>
+  <ul>
+    <% @recent_users.each do |user| %>
+      <li><%= user.username %> (<%= user.email %>) - <%= link_to "Edit", edit_user_path(user) %></li>
+    <% end %>
+  </ul>
+<% end %>
